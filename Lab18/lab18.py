@@ -1,35 +1,57 @@
-import os
+# Lab 18 - Mathematics Learning Tool
 
-FILENAME = "notes.txt"
+# Recursive function for factorial
+def factorial(n):
+    if n <= 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
 
-def write_notes(filename, content):
-    with open(filename, "w") as f:
-        f.write(content)
-    print("Notes saved successfully.")
 
-def read_notes(filename):
-    if os.path.exists(filename):
-        with open(filename, "r") as f:
-            return f.read()
-    return "No notes file exists yet."
+# Recursive function for Fibonacci
+def fibonacci(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
 
+
+# Main menu
 while True:
-    print("\n1. Write / Save Notes")
-    print("2. View Saved Notes")
+    print("\n==============================")
+    print("    MATHEMATICS LEARNING TOOL")
+    print("==============================")
+    print("1. Calculate Factorial")
+    print("2. Generate Fibonacci Series")
     print("3. Exit")
-    choice = input("Enter your choice: ").strip()
 
-    if choice == "1":
-        content = input("Enter your notes: ")
-        write_notes(FILENAME, content)
+    choice = int(input("Enter choice (1-3): "))
 
-    elif choice == "2":
-        print("\n--- Saved Notes ---")
-        print(read_notes(FILENAME))
+    if choice == 1:
+        n = int(input("Enter a non-negative integer: "))
 
-    elif choice == "3":
-        print("Goodbye!")
+        if n < 0:
+            print("Please enter a non-negative number.")
+        else:
+            print("[RESULT] Factorial of", n, "is:", factorial(n))
+
+    elif choice == 2:
+        terms = int(input("Enter number of terms to generate: "))
+
+        if terms < 0:
+            print("Please enter a non-negative number.")
+        else:
+            series = []
+            for i in range(terms):
+                series.append(fibonacci(i))
+
+            print("[RESULT] Fibonacci series (", terms, "terms):", series)
+
+    elif choice == 3:
+        print("Thank you for using the Mathematics Learning Tool. Goodbye!")
         break
 
     else:
-        print("Invalid choice. Please enter 1 to 3.")
+        print("Invalid choice! Please select 1, 2 or 3.")
