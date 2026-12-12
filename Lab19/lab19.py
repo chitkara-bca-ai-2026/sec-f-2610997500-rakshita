@@ -1,4 +1,4 @@
-# Lab 19 - Student Notes Management System
+#Lab 19 - Student Notes Management System
 
 import os
 
